@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>ID Photo Cropper &amp; Print Layout</title>
+<link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+<header>
+  <h1>ID Photo Cropper</h1>
+  <p class="subtitle">Crop with correct face positioning &amp; print a 2&times;4 layout</p>
+</header>
+
+<main>
+  <section class="panel" id="step-upload">
+    <h2>1. Upload photo</h2>
+    <input type="file" id="fileInput" accept="image/*" />
+    <p class="hint">Use a well-lit, front-facing photo against a plain background.</p>
+  </section>
+
+  <section class="panel" id="step-settings">
+    <h2>2. Settings</h2>
+    <div class="settings-grid">
+      <label>
+        ID photo size
+        <select id="idSize">
+          <option value="35x45">35 &times; 45 mm (EU / passport)</option>
+          <option value="51x51">51 &times; 51 mm / 2&times;2 in (US passport)</option>
+          <option value="30x40">30 &times; 40 mm (many national IDs)</option>
+          <option value="40x50">40 &times; 50 mm</option>
+          <option value="35x35">35 &times; 35 mm (square)</option>
+          <option value="custom">Custom&hellip;</option>
+        </select>
+      </label>
+      <label class="custom-size" hidden>
+        Custom (mm)
+        <span class="inline">
+          <input type="number" id="customW" min="10" max="100" value="35" /> &times;
+          <input type="number" id="customH" min="10" max="100" value="45" />
+        </span>
+      </label>
+      <label>
+        Paper size
+        <select id="paperSize">
+          <option value="10x15">10 &times; 15 cm photo paper</option>
+          <option value="A4">A4 (21 &times; 29.7 cm)</option>
+        </select>
+      </label>
+      <label>
+        Photos on sheet
+        <select id="layout">
+          <option value="2x4">2 &times; 4 (8 photos)</option>
+          <option value="auto">Auto-fit max</option>
+        </select>
+      </label>
+      <label>
+        Head size target
+        <select id="headTarget">
+          <option value="0.75">75% of photo height (standard)</option>
+          <option value="0.70">70%</option>
+          <option value="0.80">80%</option>
+        </select>
+      </label>
+      <label>
+        Cut marks
+        <select id="cutMarks">
+          <option value="lines">Thin grid lines</option>
+          <option value="corners">Corner marks</option>
+          <option value="none">None</option>
+        </select>
+      </label>
+    </div>
+  </section>
+
+  <section class="panel" id="step-crop" hidden>
+    <h2>3. Crop &amp; align face</h2>
+    <div id="status" class="status">Detecting face&hellip;</div>
+    <div class="cropper-wrap">
+      <canvas id="cropCanvas"></canvas>
+      <div class="cropper-controls">
+        <label>Zoom <input type="range" id="zoom" min="0.5" max="3" step="0.01" value="1" /></label>
+        <label>Offset X <input type="range" id="offX" min="-1" max="1" step="0.001" value="0" /></label>
+        <label>Offset Y <input type="range" id="offY" min="-1" max="1" step="0.001" value="0" /></label>
+        <label>Rotate <input type="range" id="rot" min="-15" max="15" step="0.1" value="0" /></label>
+        <button id="autoBtn" type="button">Re-run auto detect</button>
+        <button id="resetBtn" type="button">Reset</button>
+      </div>
+    </div>
+    <p class="hint">
+      The blue rectangle is the final crop. The horizontal line shows where the eyes should sit.
+      Drag the photo to fine-tune, or use the sliders.
+    </p>
+  </section>
+
+  <section class="panel" id="step-output" hidden>
+    <h2>4. Print layout</h2>
+    <div class="output-actions">
+      <button id="buildBtn" type="button">Build sheet</button>
+      <button id="downloadBtn" type="button" disabled>Download PNG</button>
+      <button id="printBtn" type="button" disabled>Print</button>
+    </div>
+    <div id="sheetPreviewWrap">
+      <canvas id="sheetCanvas"></canvas>
+    </div>
+    <p class="hint" id="sheetInfo"></p>
+    <p class="hint">When printing, choose the matching paper size and set page margins to <strong>None</strong> / <strong>Borderless</strong> for accurate sizing.</p>
+  </section>
+</main>
+
+<div id="printArea" aria-hidden="true"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/@vladmandic/face-api/dist/face-api.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
